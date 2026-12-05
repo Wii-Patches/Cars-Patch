@@ -129,3 +129,12 @@ Hook sites, the SI poller and the memory layout are described in [docs/TECHNICAL
 ### Modded images
 
 Disc patchers match the first four characters of the game ID (ID4), so mods can change the last two characters. The original disc ID and filename are preserved. Revision and executable patch-site checks still apply; mods that change required code may be incompatible.
+
+Copyright (c) 2026 quatric
+
+
+---
+
+## Contact
+
+- Discord: https://discord.gg/GDsUqK498S
