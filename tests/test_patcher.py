@@ -3,7 +3,7 @@ import sys
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 
 import features
 from regions import REGIONS
@@ -12,19 +12,19 @@ from regions import REGIONS
 class TestCarsPatcher(unittest.TestCase):
     def test_regions(self):
         self.assertEqual(len(REGIONS), 12)
-        self.assertEqual({m['game'] for m in REGIONS.values()}, {'cars', 'mater', 'ror'})
+        self.assertEqual({m["game"] for m in REGIONS.values()}, {"cars", "mater", "ror"})
 
     def test_features(self):
-        self.assertEqual(features.FEATURES, ('cc', 'gc', 'pitstop', 'fov'))
+        self.assertEqual(features.FEATURES, ("cc", "gc", "pitstop", "fov"))
 
     def test_cars_only_features(self):
         for region, meta in REGIONS.items():
-            for name in ('pitstop', 'fov'):
-                self.assertEqual(features.available(name, region), meta['game'] == 'cars', (name, region))
+            for name in ("pitstop", "fov"):
+                self.assertEqual(features.available(name, region), meta["game"] == "cars", (name, region))
 
     def test_gc_pulls_in_cc(self):
-        self.assertEqual(features.closure(['gc']), ['cc', 'gc'])
-        self.assertEqual(features.closure(['cc']), ['cc'])
+        self.assertEqual(features.closure(["gc"]), ["cc", "gc"])
+        self.assertEqual(features.closure(["cc"]), ["cc"])
 
     def test_prebuilt_features(self):
         for region in REGIONS:
@@ -43,5 +43,5 @@ class TestCarsPatcher(unittest.TestCase):
                     self.assertTrue(features.load(name, region).verified, (name, region))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()
